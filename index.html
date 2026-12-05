@@ -4,88 +4,281 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Attendance Management</title>
+
+    <title>Student Attendance Management System</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+<!-- ================= LOGIN PAGE ================= -->
+
 <div id="loginPage" class="login-page">
+
     <div class="login-box">
-        <h1>🎓 Attendance System</h1>
-        <p>Admin Login</p>
-        <input type="text" id="username" placeholder="Username">
-        <input type="password" id="password" placeholder="Password">
-        <button onclick="login()">Login</button>
-        <p id="loginError"></p>
-        <small>Demo login: admin / admin123</small>
+
+        <div class="login-icon">🎓</div>
+
+        <h1>Student Portal</h1>
+
+        <p>Welcome back! Please login to continue.</p>
+
+        <div class="login-form">
+
+            <label for="username">Username</label>
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter your username"
+                autocomplete="username"
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+            >
+
+            <button onclick="login()">Login to Dashboard</button>
+
+            <p id="loginError" role="alert"></p>
+
+        </div>
+
+        <small>Student Attendance Management System</small>
+
     </div>
 </div>
 
+
+<!-- ================= MAIN APPLICATION ================= -->
+
 <div id="app" class="app hidden">
+
+    <!-- SIDEBAR -->
+
     <aside class="sidebar">
-        <h2>🎓 Student Portal</h2>
-        <button onclick="showPage('dashboard')">Dashboard</button>
-        <button onclick="showPage('students')">Students</button>
-        <button onclick="showPage('attendance')">Attendance</button>
-        <button onclick="showPage('reports')">Reports</button>
-        <button onclick="logout()">Logout</button>
+
+        <div class="sidebar-brand">
+            <div class="brand-icon">🎓</div>
+            <div>
+                <h2>Student Portal</h2>
+                <small>Attendance Manager</small>
+            </div>
+        </div>
+
+        <div class="sidebar-heading">MAIN MENU</div>
+
+        <nav class="sidebar-nav">
+
+            <button onclick="showPage('dashboard')">
+                <span>📊</span> Dashboard
+            </button>
+
+            <button onclick="showPage('students')">
+                <span>👨‍🎓</span> Students
+            </button>
+
+            <button onclick="showPage('attendance')">
+                <span>📅</span> Attendance
+            </button>
+
+            <button onclick="showPage('reports')">
+                <span>📈</span> Reports
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button onclick="logout()">
+                <span>🚪</span> Logout
+            </button>
+        </div>
+
     </aside>
 
+
+    <!-- MAIN CONTENT -->
+
     <main class="main">
-        <header>
-            <h1 id="pageTitle">Dashboard</h1>
-            <span>Admin Panel</span>
+
+        <header class="topbar">
+
+            <div>
+                <h1 id="pageTitle">Dashboard</h1>
+                <p>Welcome to your attendance management workspace.</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="admin-avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Admin Panel</small>
+                </div>
+            </div>
+
         </header>
 
+
+        <!-- ================= DASHBOARD ================= -->
+
         <section id="dashboard" class="page">
+
+            <div class="welcome-banner">
+                <div>
+                    <h2>Welcome to Student Attendance System 👋</h2>
+                    <p>Manage students and track daily attendance easily.</p>
+                </div>
+                <div class="welcome-icon">📚</div>
+            </div>
+
+            <div class="section-heading">
+                <h2>Dashboard Overview</h2>
+                <p>Today's attendance summary</p>
+            </div>
+
             <div class="stats">
+
                 <div class="stat-card">
-                    <h3>Total Students</h3>
+                    <div class="stat-top">
+                        <h3>Total Students</h3>
+                        <span class="stat-icon blue">👨‍🎓</span>
+                    </div>
                     <h1 id="totalStudents">0</h1>
+                    <p>Registered students</p>
                 </div>
+
                 <div class="stat-card">
-                    <h3>Present Today</h3>
+                    <div class="stat-top">
+                        <h3>Present Today</h3>
+                        <span class="stat-icon green">✓</span>
+                    </div>
                     <h1 id="presentCount">0</h1>
+                    <p>Students present</p>
                 </div>
+
                 <div class="stat-card">
-                    <h3>Absent Today</h3>
+                    <div class="stat-top">
+                        <h3>Absent Today</h3>
+                        <span class="stat-icon red">✕</span>
+                    </div>
                     <h1 id="absentCount">0</h1>
+                    <p>Students absent</p>
                 </div>
+
                 <div class="stat-card">
-                    <h3>Attendance Rate</h3>
+                    <div class="stat-top">
+                        <h3>Attendance Rate</h3>
+                        <span class="stat-icon purple">📈</span>
+                    </div>
                     <h1 id="attendanceRate">0%</h1>
+                    <p>Today's attendance</p>
                 </div>
+
             </div>
 
             <div class="panel">
-                <h2>Welcome to Student Attendance Management System</h2>
-                <p>Manage student information and daily attendance records.</p>
+                <h2>Quick Information</h2>
+                <p>
+                    Use the sidebar to register students, mark daily
+                    attendance, and view attendance reports.
+                </p>
             </div>
+
         </section>
 
+
+        <!-- ================= STUDENTS ================= -->
+
         <section id="students" class="page hidden">
-            <div class="panel">
-                <h2>Register New Student</h2>
-                <form id="studentForm">
-                    <input id="regNo" placeholder="Register Number" required>
-                    <input id="studentName" placeholder="Student Name" required>
-                    <input id="department" placeholder="Department" required>
-                    <select id="year" required>
-                        <option value="">Select Year</option>
-                        <option>1</option>
-                        <option>2</option>
-                        <option>3</option>
-                        <option>4</option>
-                    </select>
-                    <input id="section" placeholder="Section" required>
-                    <button type="submit">Add Student</button>
-                </form>
-            </div>
 
             <div class="panel">
-                <h2>Student List</h2>
-                <input id="studentSearch" placeholder="Search students..." oninput="renderStudents()">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Register New Student</h2>
+                        <p>Add student details to the system.</p>
+                    </div>
+                    <span class="heading-icon">➕</span>
+                </div>
+
+                <form id="studentForm">
+
+                    <div class="form-group">
+                        <label for="regNo">Register Number</label>
+                        <input
+                            id="regNo"
+                            placeholder="Enter register number"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentName">Student Name</label>
+                        <input
+                            id="studentName"
+                            placeholder="Enter student name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="department">Department</label>
+                        <input
+                            id="department"
+                            placeholder="Enter department"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="year">Academic Year</label>
+                        <select id="year" required>
+                            <option value="">Select Year</option>
+                            <option>1</option>
+                            <option>2</option>
+                            <option>3</option>
+                            <option>4</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="section">Section</label>
+                        <input
+                            id="section"
+                            placeholder="Enter section"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit">+ Add Student</button>
+
+                </form>
+
+            </div>
+
+
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Student List</h2>
+                        <p>View and search registered students.</p>
+                    </div>
+                    <span class="heading-icon">👨‍🎓</span>
+                </div>
+
+                <input
+                    id="studentSearch"
+                    placeholder="🔍 Search by name or register number..."
+                    oninput="renderStudents()"
+                    aria-label="Search students"
+                >
+
                 <div class="table-wrap">
+
                     <table>
                         <thead>
                             <tr>
@@ -97,39 +290,89 @@
                                 <th>Action</th>
                             </tr>
                         </thead>
+
                         <tbody id="studentTable"></tbody>
                     </table>
+
                 </div>
+
             </div>
+
         </section>
 
+
+        <!-- ================= ATTENDANCE ================= -->
+
         <section id="attendance" class="page hidden">
+
             <div class="panel">
-                <h2>Mark Daily Attendance</h2>
-                <label>Select Date</label>
-                <input type="date" id="attendanceDate">
-                <button onclick="loadAttendance()">Load Students</button>
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Daily Attendance</h2>
+                        <p>Mark students as present or absent.</p>
+                    </div>
+                    <span class="heading-icon">📅</span>
+                </div>
+
+                <div class="attendance-controls">
+
+                    <div class="form-group">
+                        <label for="attendanceDate">Select Attendance Date</label>
+                        <input type="date" id="attendanceDate">
+                    </div>
+
+                    <button onclick="loadAttendance()">
+                        Load Students
+                    </button>
+
+                </div>
+
                 <div class="table-wrap">
+
                     <table>
                         <thead>
                             <tr>
                                 <th>Register No</th>
-                                <th>Name</th>
-                                <th>Attendance</th>
+                                <th>Student Name</th>
+                                <th>Attendance Status</th>
                             </tr>
                         </thead>
+
                         <tbody id="attendanceTable"></tbody>
                     </table>
+
                 </div>
-                <button onclick="saveAttendance()">Save Attendance</button>
+
+                <button onclick="saveAttendance()">
+                    ✓ Save Attendance
+                </button>
+
             </div>
+
         </section>
 
+
+        <!-- ================= REPORTS ================= -->
+
         <section id="reports" class="page hidden">
+
             <div class="panel">
-                <h2>Attendance Reports</h2>
-                <button onclick="downloadReport()">Download CSV Report</button>
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Attendance Reports</h2>
+                        <p>View student attendance performance.</p>
+                    </div>
+                    <span class="heading-icon">📈</span>
+                </div>
+
+                <button onclick="downloadReport()">
+                    ⬇ Download CSV Report
+                </button>
+
                 <div class="table-wrap">
+
                     <table>
                         <thead>
                             <tr>
@@ -140,14 +383,27 @@
                                 <th>Percentage</th>
                             </tr>
                         </thead>
+
                         <tbody id="reportTable"></tbody>
                     </table>
+
                 </div>
+
             </div>
+
         </section>
+
+        <footer class="footer">
+            Student Attendance Management System
+            <span>Admin Dashboard</span>
+        </footer>
+
     </main>
+
 </div>
 
+
 <script src="script.js"></script>
+
 </body>
 </html>
