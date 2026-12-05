@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Attendance Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loginPage" class="login-page">
+    <div class="login-box">
+        <h1>🎓 Attendance System</h1>
+        <p>Admin Login</p>
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="login()">Login</button>
+        <p id="loginError"></p>
+        <small>Demo login: admin / admin123</small>
+    </div>
+</div>
+
+<div id="app" class="app hidden">
+    <aside class="sidebar">
+        <h2>🎓 Student Portal</h2>
+        <button onclick="showPage('dashboard')">Dashboard</button>
+        <button onclick="showPage('students')">Students</button>
+        <button onclick="showPage('attendance')">Attendance</button>
+        <button onclick="showPage('reports')">Reports</button>
+        <button onclick="logout()">Logout</button>
+    </aside>
+
+    <main class="main">
+        <header>
+            <h1 id="pageTitle">Dashboard</h1>
+            <span>Admin Panel</span>
+        </header>
+
+        <section id="dashboard" class="page">
+            <div class="stats">
+                <div class="stat-card">
+                    <h3>Total Students</h3>
+                    <h1 id="totalStudents">0</h1>
+                </div>
+                <div class="stat-card">
+                    <h3>Present Today</h3>
+                    <h1 id="presentCount">0</h1>
+                </div>
+                <div class="stat-card">
+                    <h3>Absent Today</h3>
+                    <h1 id="absentCount">0</h1>
+                </div>
+                <div class="stat-card">
+                    <h3>Attendance Rate</h3>
+                    <h1 id="attendanceRate">0%</h1>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Welcome to Student Attendance Management System</h2>
+                <p>Manage student information and daily attendance records.</p>
+            </div>
+        </section>
+
+        <section id="students" class="page hidden">
+            <div class="panel">
+                <h2>Register New Student</h2>
+                <form id="studentForm">
+                    <input id="regNo" placeholder="Register Number" required>
+                    <input id="studentName" placeholder="Student Name" required>
+                    <input id="department" placeholder="Department" required>
+                    <select id="year" required>
+                        <option value="">Select Year</option>
+                        <option>1</option>
+                        <option>2</option>
+                        <option>3</option>
+                        <option>4</option>
+                    </select>
+                    <input id="section" placeholder="Section" required>
+                    <button type="submit">Add Student</button>
+                </form>
+            </div>
+
+            <div class="panel">
+                <h2>Student List</h2>
+                <input id="studentSearch" placeholder="Search students..." oninput="renderStudents()">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Register No</th>
+                                <th>Name</th>
+                                <th>Department</th>
+                                <th>Year</th>
+                                <th>Section</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="attendance" class="page hidden">
+            <div class="panel">
+                <h2>Mark Daily Attendance</h2>
+                <label>Select Date</label>
+                <input type="date" id="attendanceDate">
+                <button onclick="loadAttendance()">Load Students</button>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Register No</th>
+                                <th>Name</th>
+                                <th>Attendance</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendanceTable"></tbody>
+                    </table>
+                </div>
+                <button onclick="saveAttendance()">Save Attendance</button>
+            </div>
+        </section>
+
+        <section id="reports" class="page hidden">
+            <div class="panel">
+                <h2>Attendance Reports</h2>
+                <button onclick="downloadReport()">Download CSV Report</button>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Register No</th>
+                                <th>Student Name</th>
+                                <th>Present</th>
+                                <th>Absent</th>
+                                <th>Percentage</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
